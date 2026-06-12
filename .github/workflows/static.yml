@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCAT Retrowave Commander Counter</title>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-blue: #00f0ff;
+            --neon-purple: #9d00ff;
+            --dark-space: #0d0614;
+            --grid-line: rgba(255, 0, 127, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--dark-space);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(to bottom, rgba(13, 6, 20, 0.8), var(--dark-space)),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(0deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            background-position: center bottom;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 10px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-purple);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .setup-controls {
+            background: rgba(20, 10, 35, 0.6);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        select {
+            background: #1a0f29;
+            color: #fff;
+            border: 1px solid var(--neon-pink);
+            padding: 6px 12px;
+            font-size: 1rem;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .game-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1400px;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        /* Responsive grid adjustment based on player count */
+        .game-container.players-2 { grid-template-columns: repeat(2, 1fr); }
+        .game-container.players-3 { grid-template-columns: repeat(3, 1fr); }
+        .game-container.players-4 { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 768px) {
+            .game-container.players-2, .game-container.players-3, .game-container.players-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .player-card {
+            background: rgba(15, 5, 25, 0.75);
+            border: 2px solid var(--neon-purple);
+            border-radius: 16px;
+            padding
